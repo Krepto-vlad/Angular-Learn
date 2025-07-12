@@ -39,5 +39,5 @@ npm install
 ### 3. Start the dev server
 
 ```bash
-ng serve
+npm start
 ```
