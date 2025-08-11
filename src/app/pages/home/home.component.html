@@ -1,0 +1,13 @@
+<h1 class="sr-only">Browse Available Homes</h1>
+
+<app-filter (filterChange)="onFilterChanged($event)"></app-filter>
+
+<section class="results">
+  <h2 class="sr-only">Search results</h2>
+
+  @for (housingLocation of filteredLocationList(); track $index) {
+  <app-housing-location
+    [housingLocation]="housingLocation"
+  ></app-housing-location>
+  }
+</section>
