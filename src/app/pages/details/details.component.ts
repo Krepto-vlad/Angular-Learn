@@ -9,7 +9,6 @@ import { Title } from "@angular/platform-browser";
 
 @Component({
   selector: "app-details",
-  standalone: true,
   templateUrl: "./details.component.html",
   styleUrl: "./details.component.css",
   imports: [ReactiveFormsModule, CommonModule, Button],

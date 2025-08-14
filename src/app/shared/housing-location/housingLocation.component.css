@@ -4,15 +4,13 @@
   padding-bottom: 30px;
   cursor: pointer;
   transition: box-shadow 0.15s ease, transform 0.15s ease;
+  position: relative;
 }
 
 .listing:hover,
 .listing:focus-within {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
-  transform: translateY(-3px);
-}
-
-.listing:focus-within {
+  transform: translateY(-3px);  
   outline: 3px solid #5B52C2;
   outline-offset: 4px;
 }
@@ -20,6 +18,14 @@
 .listing-heading {
   color: #5B52C2;
   padding: 10px 20px 0 20px;
+}
+
+.listing-heading a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  cursor: pointer;
 }
 
 .listing-link {

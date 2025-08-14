@@ -4,7 +4,6 @@ import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-housing-location',
-  standalone: true,
   imports: [RouterModule],
   templateUrl: './housingLocation.component.html',
   styleUrl: './housingLocation.component.css'
