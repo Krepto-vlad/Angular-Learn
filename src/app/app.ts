@@ -4,7 +4,6 @@ import { HeaderComponent } from './shared/header/header.component';
 
 @Component({
   selector: 'app-root',
-  standalone: true,
   imports: [HeaderComponent,  RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css'

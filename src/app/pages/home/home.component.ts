@@ -7,7 +7,6 @@ import { HousingLocationInfo } from "../../shared/housing-location/housinglocati
 
 @Component({
   selector: "app-home",
-  standalone: true,
   templateUrl: "./home.component.html",
   styleUrl: "./home.component.css",
   imports: [CommonModule, HousingLocation, Filter],
