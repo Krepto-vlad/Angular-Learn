@@ -1,5 +1,5 @@
-<article *ngIf="housingLocation() as location">
-  <h1 class="listing-heading">{{ location.name }}</h1>
+<article *ngIf="housingLocation() as location" aria-labelledby="listing-title">
+  <h1 id="listing-title" class="listing-heading">{{ location.name }}</h1>
 
   <img
     class="listing-photo"
@@ -8,12 +8,14 @@
     crossorigin
   />
 
-  <section class="listing-description">
+  <section class="listing-description" aria-label="Location description">
     <p class="listing-location">{{ location.city }}, {{ location.state }}</p>
   </section>
 
-  <section class="listing-features">
-    <h2 class="section-heading">About this housing location</h2>
+  <section class="listing-features" aria-labelledby="features-heading">
+    <h2 id="features-heading" class="section-heading">
+      About this housing location
+    </h2>
     <ul>
       <li>Units available: {{ location.availableUnits }}</li>
       <li>Does this location have wifi: {{ location.wifi }}</li>
@@ -21,8 +23,8 @@
     </ul>
   </section>
 
-  <section class="listing-apply">
-    <h2 class="section-heading">Apply now to live here</h2>
+  <section class="listing-apply" aria-labelledby="apply-heading">
+    <h2 id="apply-heading" class="section-heading">Apply now to live here</h2>
     <form (submit)="submitApplication(); $event.preventDefault()">
       <label for="first-name">First Name</label>
       <input
@@ -48,7 +50,7 @@
         (input)="email.set($any($event.target).value)"
       />
 
-      <button type="submit" class="primary">Apply now</button>
+      <app-button type="submit"> Apply now </app-button>
     </form>
   </section>
 </article>

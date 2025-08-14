@@ -8,7 +8,6 @@
   width: 1px;
 }
 
-
 .listing-photo {
   height: 600px;
   width: 50%;
@@ -66,12 +65,10 @@ input {
   border-bottom: solid .3px;
 }
 
-button {
-  padding: 5px;
-  color: #FFFFFF;
-  border: none;
-  border-radius: 5px;
-  background-color: #5B52C2;
+input:focus-visible {
+  outline: none;
+  border-color: #5B52C2;
+  box-shadow: 0 0 0 3px #5B52C2;
 }
 
 @media (max-width: 1024px) {
