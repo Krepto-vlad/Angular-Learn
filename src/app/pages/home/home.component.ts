@@ -1,7 +1,7 @@
 import { Component, computed, inject, signal } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { HousingLocation } from "../../shared/housing-location/housingLocation.component";
-import { Filter } from "./filter/filter.component";
+import { Filter } from "../../shared/filter/filter.component";
 import { HousingService } from "../../shared/housing-location/housing.service";
 import { HousingLocationInfo } from "../../shared/housing-location/housinglocation";
 

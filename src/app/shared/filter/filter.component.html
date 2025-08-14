@@ -7,8 +7,10 @@
       (input)="handleInput($event)"
       aria-label="Filter listings by city"
     />
-    <button class="primary" type="button" (click)="updateFilter(filterText())">
+    
+    <app-button  type="button" (click)="updateFilter(filterText())">
       Search
-    </button>
+    </app-button>
+
   </form>
 </section>

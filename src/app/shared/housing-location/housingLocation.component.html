@@ -2,13 +2,22 @@
   <img
     class="listing-photo"
     [src]="housingLocation().photo"
-    alt="Exterior photo of {{ housingLocation().name }}"
+    alt=""
     crossorigin
+    aria-hidden="true"
   />
-  <h2 class="listing-heading">{{ housingLocation().name }}</h2>
-  <p class="listing-location">{{ housingLocation().city }}, {{ housingLocation().state }}</p>
-  <a 
-  [routerLink]="['/details', housingLocation().id]"
-  [attr.aria-label]="'Learn more about ' + housingLocation().name"
-  >Learn More</a>
+
+  <h3 class="listing-heading">
+    <a
+      class="listing-link"
+      [routerLink]="['/details', housingLocation().id]"
+      [attr.aria-label]="'Learn more about ' + housingLocation().name"
+    >
+      {{ housingLocation().name }}
+    </a>
+  </h3>
+
+  <p class="listing-location">
+    {{ housingLocation().city }}, {{ housingLocation().state }}
+  </p>
 </section>

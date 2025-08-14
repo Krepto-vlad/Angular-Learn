@@ -2,6 +2,7 @@ import { Component, inject, signal } from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
 import { HousingService } from "../../shared/housing-location/housing.service";
 import { HousingLocationInfo } from "../../shared/housing-location/housinglocation";
+import { Button } from "../../shared/button/button.component";
 import { ReactiveFormsModule } from "@angular/forms";
 import { CommonModule } from "@angular/common";
 import { Title } from "@angular/platform-browser";
@@ -11,8 +12,9 @@ import { Title } from "@angular/platform-browser";
   standalone: true,
   templateUrl: "./details.component.html",
   styleUrl: "./details.component.css",
-  imports: [ReactiveFormsModule, CommonModule],
+  imports: [ReactiveFormsModule, CommonModule, Button],
 })
+
 export class Details {
   private route = inject(ActivatedRoute);
   private housingService = inject(HousingService);
