@@ -1,0 +1,23 @@
+.no-results img {
+  width: 500px;
+  margin-bottom: 15px;
+}
+
+.no-results {
+  text-align: center;
+  font-size: 28px;
+  margin-top: 40px;
+  color: #000000;
+}
+
+@media (min-width: 500px) and (max-width: 768px) {
+    .no-results img {
+        width: 300px;
+    }
+}
+
+@media (max-width: 499px) {
+    .no-results img {
+        width: 150px;
+    }
+}

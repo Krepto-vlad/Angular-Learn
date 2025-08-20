@@ -1,0 +1,35 @@
+:host ::ng-deep .mat-mdc-dialog-container {
+  border-radius: 28px;
+  padding: 16px;
+}
+
+:host ::ng-deep .mat-mdc-dialog-title {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+:host ::ng-deep .mat-mdc-dialog-content p{
+    color: #000000;
+}
+
+.highlighted-value {
+  color: #5B52C2; 
+  font-weight: 600; 
+}
+
+mat-icon {
+  vertical-align: middle;
+  margin-right: 8px;
+  color: #5B52C2; 
+}
+.highlighted-value {
+  color: #5B52C2;
+  font-weight: 600;
+}
+
+:host ::ng-deep .mat-mdc-dialog-actions {
+  margin: 12px 0 20px 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 50px;
+}

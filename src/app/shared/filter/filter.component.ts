@@ -1,27 +1,51 @@
-import { Component, EventEmitter, Output, signal } from "@angular/core";
-import { Button } from "../button/button.component"
+import { Component, EventEmitter, Output } from "@angular/core";
+import {
+  FormBuilder,
+  FormGroup,
+  Validators,
+  ReactiveFormsModule,
+} from "@angular/forms";
+import { Button } from "../button/button.component";
 
 @Component({
   selector: "app-filter",
-  imports: [Button],
+  imports: [Button, ReactiveFormsModule],
   templateUrl: "./filter.component.html",
   styleUrl: "./filter.component.css",
 })
 export class Filter {
-  filterText = signal("");
-
   @Output() filterChange = new EventEmitter<string>();
 
-  updateFilter(value: string) {
-    this.filterText.set(value);
-    this.filterChange.emit(value);
+  filterForm: FormGroup;
+  submitted = false;
+
+  constructor(private fb: FormBuilder) {
+    this.filterForm = this.fb.group({
+      filter: ["", [Validators.minLength(3)]],
+    });
   }
 
-  handleInput(event: Event): void {
-    const target = event.target as HTMLInputElement | null;
+  get filterCtrl() {
+    return this.filterForm.get("filter");
+  }
 
-    if (target) {
-      this.updateFilter(target.value);
+  submitFilter(): void {
+    this.submitted = true;
+
+    if (this.filterForm.valid) {
+      this.filterChange.emit(this.filterCtrl?.value);
     }
+  }
+
+  clearFilter(): void {
+    this.filterForm.reset();
+    this.filterChange.emit("");
+    this.filterCtrl?.markAsUntouched();
+    this.submitted = false;
+  }
+
+  onFocus(): void {
+  
+    this.submitted = false;
   }
 }

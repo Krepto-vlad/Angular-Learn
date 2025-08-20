@@ -2,6 +2,7 @@ import { Component, computed, inject, signal } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { HousingLocation } from "../../shared/housing-location/housingLocation.component";
 import { Filter } from "../../shared/filter/filter.component";
+import { NoResults } from "src/app/shared/no-results/no-results.component";
 import { HousingService } from "../../shared/housing-location/housing.service";
 import { HousingLocationInfo } from "../../shared/housing-location/housinglocation";
 
@@ -9,7 +10,7 @@ import { HousingLocationInfo } from "../../shared/housing-location/housinglocati
   selector: "app-home",
   templateUrl: "./home.component.html",
   styleUrl: "./home.component.css",
-  imports: [CommonModule, HousingLocation, Filter],
+  imports: [CommonModule, HousingLocation, Filter, NoResults],
 })
 export class HomeComponent {
   private housingService = inject(HousingService);

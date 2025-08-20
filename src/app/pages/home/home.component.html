@@ -14,4 +14,8 @@
       </li>
     }
   </ul>
+
+  @if (filteredLocationList().length === 0 && filterText().length >= 3) {
+    <app-no-results [query]="filterText()"></app-no-results>
+  }
 </section>
