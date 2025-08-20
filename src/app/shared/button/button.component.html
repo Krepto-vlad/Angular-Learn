@@ -1,7 +1,8 @@
 <button
   [type]="type"
   class="primary"
-  [disabled]="disabled"
+  [attr.aria-disabled]="ariaDisabled"
+  [class.is-disabled]="ariaDisabled"
 >
   <ng-content></ng-content>
 </button>

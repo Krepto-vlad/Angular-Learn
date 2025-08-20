@@ -1,0 +1,22 @@
+<h2 mat-dialog-title>Confirm your application</h2>
+<mat-dialog-content>
+  <div>
+    <mat-icon aria-hidden="true">person</mat-icon>
+    <strong>First name: </strong>
+    <span class="highlighted-value">{{ data.firstName }}</span>
+  </div>
+  <div>
+    <mat-icon aria-hidden="true">person_outline</mat-icon>
+    <strong>Last name: </strong>
+    <span class="highlighted-value">{{ data.lastName }}</span>
+  </div>
+  <div>
+    <mat-icon aria-hidden="true">email</mat-icon>
+    <strong>Email:</strong>
+    <span class="highlighted-value">{{ data.email }}</span>
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <app-button (click)="onCancel()">Cancel</app-button>
+  <app-button (click)="onConfirm()">Confirm</app-button>
+</mat-dialog-actions>

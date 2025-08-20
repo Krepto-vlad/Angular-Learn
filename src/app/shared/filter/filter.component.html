@@ -1,16 +1,31 @@
 <section class="search_form">
-  <form>
-    <input
-      type="text"
-      placeholder="Filter by city"
-      [value]="filterText()"
-      (input)="handleInput($event)"
-      aria-label="Filter listings by city"
-    />
-    
-    <app-button  type="button" (click)="updateFilter(filterText())">
-      Search
-    </app-button>
+  <form [formGroup]="filterForm" (ngSubmit)="submitFilter()">
+    <div class="input-wrapper">
+      <input
+        id="filter"
+        type="text"
+        placeholder="Filter by city"
+        formControlName="filter"
+        aria-label="Filter listings by city"
+        (focus)="onFocus()" 
+      />
 
+      @if (filterCtrl?.value) {
+      <button
+        type="button"
+        class="clear-btn"
+        (click)="clearFilter()"
+        aria-label="Clear search"
+      >
+        ✕
+      </button>
+      }
+    </div>
+
+    <app-button type="submit"> Search </app-button>
+
+    @if (submitted && filterCtrl?.hasError('minlength')) {
+      <p class="error">Enter at least 3 characters.</p>
+    }
   </form>
 </section>

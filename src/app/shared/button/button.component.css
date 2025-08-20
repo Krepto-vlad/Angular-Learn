@@ -9,7 +9,7 @@ button.primary {
   transition: all 0.3s ease-in-out;
 }
 
-button.primary:hover {
+button.primary:hover:not(.is-disabled) {
   background-color: #4a43a8; 
   box-shadow: 3px 3px 10px 1px rgba(101, 119, 117, 0.3);
   transform: translateY(-3px);
@@ -20,7 +20,7 @@ button.primary:focus-visible {
   outline-offset: 3px;
 }
 
-button.primary:disabled {
-  background-color: #ccc;
+button.primary.is-disabled {
+  opacity: 0.5;
   cursor: not-allowed;
 }

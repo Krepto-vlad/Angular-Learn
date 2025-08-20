@@ -1,56 +1,83 @@
-<article *ngIf="housingLocation() as location" aria-labelledby="listing-title">
-  <h1 id="listing-title" class="listing-heading">{{ location.name }}</h1>
+@if (housingLocation()) {
+<article>
+  <h1 class="listing-heading">
+    {{ housingLocation()?.name }}
+  </h1>
 
   <img
     class="listing-photo"
-    [src]="location.photo"
-    alt="Exterior photo of {{ location.name }}"
+    [src]="housingLocation()?.photo"
+    alt="Exterior photo of {{ housingLocation()?.name }}"
     crossorigin
   />
 
-  <section class="listing-description" aria-label="Location description">
-    <p class="listing-location">{{ location.city }}, {{ location.state }}</p>
+  <section class="listing-description">
+    <p class="listing-location">
+      {{ housingLocation()?.city }}, {{ housingLocation()?.state }}
+    </p>
   </section>
 
-  <section class="listing-features" aria-labelledby="features-heading">
-    <h2 id="features-heading" class="section-heading">
+  <section class="listing-features">
+    <h2 class="section-heading">
       About this housing location
     </h2>
     <ul>
-      <li>Units available: {{ location.availableUnits }}</li>
-      <li>Does this location have wifi: {{ location.wifi }}</li>
-      <li>Does this location have laundry: {{ location.laundry }}</li>
+      <li>Units available: {{ housingLocation()?.availableUnits }}</li>
+      <li>Does this location have wifi: {{ housingLocation()?.wifi }}</li>
+      <li>Does this location have laundry: {{ housingLocation()?.laundry }}</li>
     </ul>
   </section>
 
-  <section class="listing-apply" aria-labelledby="apply-heading">
-    <h2 id="apply-heading" class="section-heading">Apply now to live here</h2>
-    <form (submit)="submitApplication(); $event.preventDefault()">
+  <section class="listing-apply" >
+    <h2 class="section-heading">Apply now to live here</h2>
+
+    <form [formGroup]="applicationForm" (ngSubmit)="submitApplication()">
       <label for="first-name">First Name</label>
       <input
         id="first-name"
         type="text"
-        [value]="firstName()"
-        (input)="firstName.set($any($event.target).value)"
+        formControlName="firstName"
+        [class.valid]="firstNameCtrl?.touched && firstNameCtrl?.valid"
+        [class.invalid]="firstNameCtrl?.touched && firstNameCtrl?.invalid"
       />
+      @if (firstNameCtrl?.hasError('required') && firstNameCtrl?.touched) {
+      <p class="error">First name is required.</p>
+      } @if (firstNameCtrl?.hasError('minlength') && firstNameCtrl?.touched) {
+      <p class="error">Must be at least 3 characters.</p>
+      }
 
       <label for="last-name">Last Name</label>
       <input
         id="last-name"
         type="text"
-        [value]="lastName()"
-        (input)="lastName.set($any($event.target).value)"
+        formControlName="lastName"
+        [class.valid]="lastNameCtrl?.touched && lastNameCtrl?.valid"
+        [class.invalid]="lastNameCtrl?.touched && lastNameCtrl?.invalid"
       />
+      @if (lastNameCtrl?.hasError('required') && lastNameCtrl?.touched) {
+      <p class="error">Last name is required.</p>
+      } @if (lastNameCtrl?.hasError('minlength') && lastNameCtrl?.touched) {
+      <p class="error">Must be at least 3 characters.</p>
+      }
 
       <label for="email">Email</label>
       <input
         id="email"
         type="email"
-        [value]="email()"
-        (input)="email.set($any($event.target).value)"
+        formControlName="email"
+        [class.valid]="emailCtrl?.touched && emailCtrl?.valid"
+        [class.invalid]="emailCtrl?.touched && emailCtrl?.invalid"
       />
+      @if (emailCtrl?.hasError('required') && emailCtrl?.touched) {
+      <p class="error">Email is required.</p>
+      } @if (emailCtrl?.hasError('email') && emailCtrl?.touched) {
+      <p class="error">Enter a valid email address.</p>
+      }
 
-      <app-button type="submit"> Apply now </app-button>
+      <app-button type="submit" [ariaDisabled]="applicationForm.invalid">
+        Apply now
+      </app-button>
     </form>
   </section>
 </article>
+}

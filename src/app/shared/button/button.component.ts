@@ -7,5 +7,5 @@ import { Component, Input  } from '@angular/core';
 })
 export class Button {
   @Input() type: 'button' | 'submit' = 'button';
-  @Input() disabled = false;
+  @Input() ariaDisabled = false;
 }
