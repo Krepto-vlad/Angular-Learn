@@ -15,7 +15,13 @@
     }
   </ul>
 
+<div role="status" aria-live="polite" class="results-status">
   @if (filteredLocationList().length === 0 && filterText().length >= 3) {
     <app-no-results [query]="filterText()"></app-no-results>
   }
+  @else if (filterText().length >= 3) {
+    <p class="sr-only">{{ filteredLocationList().length }} results found</p>
+  }
+</div>
+
 </section>

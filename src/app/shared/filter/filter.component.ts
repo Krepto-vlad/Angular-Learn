@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output } from "@angular/core";
+import { Component, EventEmitter, output } from "@angular/core";
 import {
   FormBuilder,
   FormGroup,
@@ -14,8 +14,7 @@ import { Button } from "../button/button.component";
   styleUrl: "./filter.component.css",
 })
 export class Filter {
-  @Output() filterChange = new EventEmitter<string>();
-
+  filterChange = output<string>();
   filterForm: FormGroup;
   submitted = false;
 

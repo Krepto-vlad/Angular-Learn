@@ -1,0 +1,65 @@
+<form [formGroup]="applicationForm" (ngSubmit)="submit()">
+  <label for="first-name">First Name</label>
+  <input
+    id="first-name"
+    type="text"
+    formControlName="firstName"
+    [class.valid]="firstNameCtrl?.touched && firstNameCtrl?.valid"
+    [class.invalid]="firstNameCtrl?.touched && firstNameCtrl?.invalid"
+    [attr.aria-invalid]="
+      (firstNameCtrl?.touched || submitted) && firstNameCtrl?.invalid
+        ? 'true'
+        : null
+    "
+    aria-describedby="first-name-error"
+  />
+  <p id="first-name-error" class="error" aria-live="assertive">
+    @if ((firstNameCtrl?.touched || submitted) &&
+    firstNameCtrl?.hasError('required')) { First name is required. } @else if
+    ((firstNameCtrl?.touched || submitted) &&
+    firstNameCtrl?.hasError('minlength')) { Must be at least 3 characters. }
+  </p>
+
+  <label for="last-name">Last Name</label>
+  <input
+    id="last-name"
+    type="text"
+    formControlName="lastName"
+    [class.valid]="lastNameCtrl?.touched && lastNameCtrl?.valid"
+    [class.invalid]="lastNameCtrl?.touched && lastNameCtrl?.invalid"
+    [attr.aria-invalid]="
+      (lastNameCtrl?.touched || submitted) && lastNameCtrl?.invalid
+        ? 'true'
+        : null
+    "
+    aria-describedby="last-name-error"
+  />
+  <p id="last-name-error" class="error" aria-live="assertive">
+    @if ((lastNameCtrl?.touched || submitted) &&
+    lastNameCtrl?.hasError('required')) { Last name is required. } @else if
+    ((lastNameCtrl?.touched || submitted) &&
+    lastNameCtrl?.hasError('minlength')) { Must be at least 3 characters. }
+  </p>
+
+  <label for="email">Email</label>
+  <input
+    id="email"
+    type="email"
+    formControlName="email"
+    [class.valid]="emailCtrl?.touched && emailCtrl?.valid"
+    [class.invalid]="emailCtrl?.touched && emailCtrl?.invalid"
+    [attr.aria-invalid]="
+      (emailCtrl?.touched || submitted) && emailCtrl?.invalid ? 'true' : null
+    "
+    aria-describedby="email-error"
+  />
+  <p id="email-error" class="error" aria-live="assertive">
+    @if ((emailCtrl?.touched || submitted) && emailCtrl?.hasError('required')) {
+    Email is required. } @else if ((emailCtrl?.touched || submitted) &&
+    emailCtrl?.hasError('email')) { Enter a valid email address. }
+  </p>
+
+  <app-button type="submit" [ariaDisabled]="applicationForm.invalid">
+    Apply now
+  </app-button>
+</form>
