@@ -18,9 +18,7 @@
   </section>
 
   <section class="listing-features">
-    <h2 class="section-heading">
-      About this housing location
-    </h2>
+    <h2 class="section-heading">About this housing location</h2>
     <ul>
       <li>Units available: {{ housingLocation()?.availableUnits }}</li>
       <li>Does this location have wifi: {{ housingLocation()?.wifi }}</li>
@@ -28,56 +26,13 @@
     </ul>
   </section>
 
-  <section class="listing-apply" >
+  <section class="listing-apply">
     <h2 class="section-heading">Apply now to live here</h2>
 
-    <form [formGroup]="applicationForm" (ngSubmit)="submitApplication()">
-      <label for="first-name">First Name</label>
-      <input
-        id="first-name"
-        type="text"
-        formControlName="firstName"
-        [class.valid]="firstNameCtrl?.touched && firstNameCtrl?.valid"
-        [class.invalid]="firstNameCtrl?.touched && firstNameCtrl?.invalid"
-      />
-      @if (firstNameCtrl?.hasError('required') && firstNameCtrl?.touched) {
-      <p class="error">First name is required.</p>
-      } @if (firstNameCtrl?.hasError('minlength') && firstNameCtrl?.touched) {
-      <p class="error">Must be at least 3 characters.</p>
-      }
-
-      <label for="last-name">Last Name</label>
-      <input
-        id="last-name"
-        type="text"
-        formControlName="lastName"
-        [class.valid]="lastNameCtrl?.touched && lastNameCtrl?.valid"
-        [class.invalid]="lastNameCtrl?.touched && lastNameCtrl?.invalid"
-      />
-      @if (lastNameCtrl?.hasError('required') && lastNameCtrl?.touched) {
-      <p class="error">Last name is required.</p>
-      } @if (lastNameCtrl?.hasError('minlength') && lastNameCtrl?.touched) {
-      <p class="error">Must be at least 3 characters.</p>
-      }
-
-      <label for="email">Email</label>
-      <input
-        id="email"
-        type="email"
-        formControlName="email"
-        [class.valid]="emailCtrl?.touched && emailCtrl?.valid"
-        [class.invalid]="emailCtrl?.touched && emailCtrl?.invalid"
-      />
-      @if (emailCtrl?.hasError('required') && emailCtrl?.touched) {
-      <p class="error">Email is required.</p>
-      } @if (emailCtrl?.hasError('email') && emailCtrl?.touched) {
-      <p class="error">Enter a valid email address.</p>
-      }
-
-      <app-button type="submit" [ariaDisabled]="applicationForm.invalid">
-        Apply now
-      </app-button>
-    </form>
+    <app-rental-application-form
+      (formSubmitted)="handleApplicationSubmit($event)"
+    >
+    </app-rental-application-form>
   </section>
 </article>
 }

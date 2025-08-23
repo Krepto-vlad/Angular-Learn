@@ -7,7 +7,7 @@
         placeholder="Filter by city"
         formControlName="filter"
         aria-label="Filter listings by city"
-        (focus)="onFocus()" 
+        (focus)="onFocus()"
       />
 
       @if (filterCtrl?.value) {
@@ -24,8 +24,9 @@
 
     <app-button type="submit"> Search </app-button>
 
-    @if (submitted && filterCtrl?.hasError('minlength')) {
-      <p class="error">Enter at least 3 characters.</p>
-    }
+    <p class="error" aria-live="assertive">
+      @if (submitted && filterCtrl?.hasError('minlength')) { Enter at least 3
+      characters. }
+    </p>
   </form>
 </section>
