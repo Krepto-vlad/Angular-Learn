@@ -1,6 +1,6 @@
 import { Component, inject, signal, ViewChild } from "@angular/core";
 import { MatDialog, MatDialogModule } from "@angular/material/dialog";
-import { filter, tap } from "rxjs/operators";
+import { filter } from "rxjs/operators";
 import { ActivatedRoute } from "@angular/router";
 import { HousingService } from "../../shared/housing-location/housing.service";
 import { HousingLocationInfo } from "../../shared/housing-location/housinglocation";

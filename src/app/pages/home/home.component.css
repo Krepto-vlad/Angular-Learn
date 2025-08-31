@@ -33,36 +33,3 @@
     grid-template-columns: 1fr;
   }
 }
-
-.listing {
-  position: relative; 
-  padding: 16px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-.listing:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  transform: translateY(-2px);
-}
-
-.listing-heading a {
-  position: relative;
-  z-index: 2; 
-}
-
-.listing-heading a::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: transparent;
-  cursor: pointer;
-}
-
-.listing p,
-.listing img {
-  position: relative;
-  z-index: 2;
-}

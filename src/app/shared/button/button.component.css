@@ -1,11 +1,11 @@
 button.primary {
-  padding: 10px 15px;
+  padding: 0.625rem 0.938rem;
   background-color: #5B52C2;
   color: #FFFFFF;
   border: none;
   border-radius: 8px;
   cursor: pointer;
-  font-size: 16px;
+  font-size: 1.25rem;
   transition: all 0.3s ease-in-out;
 }
 
