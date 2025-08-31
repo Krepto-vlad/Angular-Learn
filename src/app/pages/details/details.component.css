@@ -9,40 +9,48 @@
 }
 
 .listing-photo {
-  height: 600px;
+  aspect-ratio: 16 / 9;
   width: 50%;
   object-fit: cover;
   border-radius: 30px;
   float: right;
 }
+
 .listing-heading {
-  font-size: 48pt;
+  font-size: 3rem;
   font-weight: bold;
   margin-bottom: 15px;
 }
+
 .listing-location::before {
   content: url('/assets/location-pin.svg') / '';
 }
+
 .listing-location {
-  font-size: 24pt;
+  font-size: 2rem;
   margin-bottom: 15px;
 }
+
 .listing-features > .section-heading {
   color: #5B52C2;
-  font-size: 24pt;
+  font-size: 2rem;
   margin-bottom: 15px;
 }
+
 .listing-features {
   margin-bottom: 20px;
 }
+
 .listing-features li {
-  font-size: 14pt;
+  font-size: 1.167rem;
 }
+
 li {
   list-style-type: none;
 }
+
 .listing-apply .section-heading {
-  font-size: 18pt;
+  font-size: 1.5rem;
   margin-bottom: 15px;
 }
 

@@ -1,7 +1,7 @@
 input {
   &[type='text'] {
     border: solid 1px #000000;
-    padding: 10px;
+    padding: 0.625rem;
     border-radius: 8px;
     margin-right: 10px;
     display: inline-block;
@@ -22,7 +22,7 @@ input {
   transform: translateY(-50%);
   background: transparent;
   border: none;
-  font-size: 18px;
+  font-size: 1.125rem;
   cursor: pointer;
   color: #000000;
 }
@@ -51,11 +51,18 @@ input:focus-visible {
 
 @media (min-width: 500px) and (max-width: 768px) {
   input[type="text"] {
-      width: 400px;
+      width: 350px;
   }   
 }
-@media (max-width: 499px) {
+
+@media (min-width: 350px) and (max-width: 499px) {
   input[type="text"] {
-      width: 250px;
+      width: 200px;
   }   
+}
+
+@media (max-width: 349px) {
+  input[type="text"] {
+      width: 170px;
+  }    
 }

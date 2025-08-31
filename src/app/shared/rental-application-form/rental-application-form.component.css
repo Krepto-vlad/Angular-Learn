@@ -6,7 +6,7 @@ label {
   color: #5B52C2;
   font-weight: bold;
   text-transform: uppercase;
-  font-size: 12pt;
+  font-size: 1rem;
 }
 
 .error {
@@ -17,9 +17,9 @@ label {
 }
 
 input {
-  font-size: 16pt;
+  font-size: 1.333rem;
   margin-bottom: 20px;
-  padding:10px;
+  padding: 0.625rem;
   width: 400px;
   border-radius: 5px;
   border: solid .3px;
@@ -37,4 +37,13 @@ input.valid {
 
 input.invalid {
   border-color: #dc3545;
+}
+
+@media (max-width: 499px) {
+  form {
+    margin-right: 16px;
+  }
+  input {
+      width: 100%;
+  }   
 }
