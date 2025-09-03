@@ -4,7 +4,6 @@ import { filter } from "rxjs/operators";
 import { ActivatedRoute } from "@angular/router";
 import { HousingService } from "../../shared/housing-location/housing.service";
 import { HousingLocationInfo } from "../../shared/housing-location/housinglocation";
-import { CommonModule } from "@angular/common";
 import { Title } from "@angular/platform-browser";
 import { ApplicationDialogComponent } from "./application-dialog/application-dialog.component";
 import { RentalApplicationForm } from "src/app/shared/rental-application-form/rental-application-form.component";
@@ -14,7 +13,7 @@ import { SuccessDialog } from "./success-dialog/success-dialog.component";
   selector: "app-details",
   templateUrl: "./details.component.html",
   styleUrl: "./details.component.css",
-  imports: [CommonModule, MatDialogModule, RentalApplicationForm],
+  imports: [ MatDialogModule, RentalApplicationForm],
 })
 export class Details {
   private readonly route = inject(ActivatedRoute);

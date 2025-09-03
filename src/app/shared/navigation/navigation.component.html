@@ -1,0 +1,88 @@
+<button
+  class="hamburger"
+  (click)="toggleMobileMenu()"
+  [attr.aria-expanded]="isMobileMenuOpen()"
+  aria-controls="mobileMenu"
+>
+  ☰
+</button>
+
+<nav aria-label="Main Navigation">
+  <ul
+    id="mobileMenu"
+    role="menubar"
+    class="menu"
+    [class.open]="isMobileMenuOpen()"
+    [attr.aria-hidden]="!isMobileMenuOpen()"
+  >
+    <li role="none">
+      <a
+        role="menuitem"
+        href="#"
+        (keydown)="handleMenubarKeydown($event, 0)"
+        (click)="$event.preventDefault()"
+        tabindex="0"
+      >
+        Home
+      </a>
+    </li>
+
+    <li role="none" class="submenu-container">
+      <button
+        #servicesBtn
+        role="menuitem"
+        aria-haspopup="true"
+        [attr.aria-expanded]="isSubmenuOpen()"
+        (click)="toggleSubmenu($event)"
+        (keydown.enter)="toggleSubmenu($event)"
+        (keydown.space)="toggleSubmenu($event)"
+        (keydown)="handleMenubarKeydown($event, 1)"
+      >
+        Services
+        <span class="chevron" [class.open]="isSubmenuOpen()">▼</span>
+      </button>
+
+      @if (isSubmenuOpen()) {
+      <ul role="menu" class="submenu">
+        @for (item of servicesItems; track item.label; let i = $index) {
+        <li role="none">
+          <a
+            role="menuitem"
+            class="submenu-item"
+            href="{{ item.href }}"
+            (click)="$event.preventDefault()"
+            (keydown)="handleSubmenuKeydown($event, i)"
+          >
+            {{ item.label }}
+          </a>
+        </li>
+        }
+      </ul>
+      }
+    </li>
+
+    <li role="none">
+      <a
+        role="menuitem"
+        href="#"
+        (keydown)="handleMenubarKeydown($event, 2)"
+        (click)="$event.preventDefault()"
+        tabindex="0"
+      >
+        About
+      </a>
+    </li>
+
+    <li role="none">
+      <a
+        role="menuitem"
+        href="#"
+        (keydown)="handleMenubarKeydown($event, 3)"
+        (click)="$event.preventDefault()"
+        tabindex="0"
+      >
+        Contacts
+      </a>
+    </li>
+  </ul>
+</nav>
