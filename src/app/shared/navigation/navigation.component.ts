@@ -6,6 +6,12 @@ import {
   viewChild,
 } from "@angular/core";
 
+interface MenuItem {
+  label: string;
+  url?: string;
+  children?: MenuItem[];
+}
+
 @Component({
   selector: "app-navigation-menu",
   templateUrl: "./navigation.component.html",
@@ -15,14 +21,24 @@ export class NavigationMenu {
   isSubmenuOpen = signal(false);
   isMobileMenuOpen = signal(false);
 
-  servicesItems = [
-    { label: "Apartment Rental", href: "#" },
-    { label: "Property Purchase", href: "#" },
-    { label: "Consultations", href: "#" },
-    { label: "Property Evaluation", href: "#" },
+  menuItems: MenuItem[] = [
+    { label: "Home", url: "#" },
+    {
+      label: "Services",
+      children: [
+        { label: "Apartment Rental", url: "#" },
+        { label: "Property Purchase", url: "#" },
+        { label: "Consultations", url: "#" },
+        { label: "Property Evaluation", url: "#" },
+      ],
+    },
+    { label: "About", url: "#" },
+    { label: "Contacts", url: "#" },
   ];
 
   servicesBtn = viewChild<ElementRef<HTMLButtonElement>>("servicesBtn");
+
+  constructor(private el: ElementRef) {}
 
   @HostListener("document:click", ["$event"])
   handleClickOutside(event: Event) {
@@ -38,8 +54,6 @@ export class NavigationMenu {
       this.servicesBtn()?.nativeElement.focus();
     }
   }
-
-  constructor(private el: ElementRef) {}
 
   toggleSubmenu(event: Event) {
     event.preventDefault();
@@ -58,6 +72,7 @@ export class NavigationMenu {
     const items = this.el.nativeElement.querySelectorAll(
       '[role="menuitem"].submenu-item'
     ) as NodeListOf<HTMLAnchorElement>;
+
     const topItems = this.el.nativeElement.querySelectorAll(
       '[role="menuitem"]:not(.submenu-item)'
     ) as NodeListOf<HTMLElement>;
@@ -115,12 +130,15 @@ export class NavigationMenu {
     ) {
       event.preventDefault();
       this.isSubmenuOpen.set(true);
-      const items = this.el.nativeElement.querySelectorAll(
-        '[role="menuitem"].submenu-item'
-      ) as NodeListOf<HTMLAnchorElement>;
-      if (items.length) {
-        items[0].focus();
-      }
+
+      requestAnimationFrame(() => {
+        const items = this.el.nativeElement.querySelectorAll(
+          '[role="menuitem"].submenu-item'
+        ) as NodeListOf<HTMLElement>;
+        if (items.length) {
+          items[0].focus();
+        }
+      });
     }
   }
 }

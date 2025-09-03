@@ -18,12 +18,12 @@
     <li role="none">
       <a
         role="menuitem"
-        href="#"
+        href="{{ menuItems[0].url }}"
         (keydown)="handleMenubarKeydown($event, 0)"
         (click)="$event.preventDefault()"
         tabindex="0"
       >
-        Home
+        {{ menuItems[0].label }}
       </a>
     </li>
 
@@ -38,50 +38,83 @@
         (keydown.space)="toggleSubmenu($event)"
         (keydown)="handleMenubarKeydown($event, 1)"
       >
-        Services
+        {{ menuItems[1].label }}
         <span class="chevron" [class.open]="isSubmenuOpen()">▼</span>
       </button>
 
-      @if (isSubmenuOpen()) {
-      <ul role="menu" class="submenu">
-        @for (item of servicesItems; track item.label; let i = $index) {
+      <ul
+        role="menu"
+        class="submenu"
+        [style.display]="isSubmenuOpen() ? 'block' : 'none'"
+      >
         <li role="none">
           <a
             role="menuitem"
             class="submenu-item"
-            href="{{ item.href }}"
+            href="{{ menuItems[1].children![0].url }}"
             (click)="$event.preventDefault()"
-            (keydown)="handleSubmenuKeydown($event, i)"
+            (keydown)="handleSubmenuKeydown($event, 0)"
           >
-            {{ item.label }}
+            {{ menuItems[1].children![0].label }}
           </a>
         </li>
-        }
+        <li role="none">
+          <a
+            role="menuitem"
+            class="submenu-item"
+            href="{{ menuItems[1].children![1].url }}"
+            (click)="$event.preventDefault()"
+            (keydown)="handleSubmenuKeydown($event, 1)"
+          >
+            {{ menuItems[1].children![1].label }}
+          </a>
+        </li>
+        <li role="none">
+          <a
+            role="menuitem"
+            class="submenu-item"
+            href="{{ menuItems[1].children![2].url }}"
+            (click)="$event.preventDefault()"
+            (keydown)="handleSubmenuKeydown($event, 2)"
+          >
+            {{ menuItems[1].children![2].label }}
+          </a>
+        </li>
+        <li role="none">
+          <a
+            role="menuitem"
+            class="submenu-item"
+            href="{{ menuItems[1].children![3].url }}"
+            (click)="$event.preventDefault()"
+            (keydown)="handleSubmenuKeydown($event, 3)"
+          >
+            {{ menuItems[1].children![3].label }}
+          </a>
+        </li>
       </ul>
-      }
     </li>
 
     <li role="none">
       <a
         role="menuitem"
-        href="#"
+        href="{{ menuItems[2].url }}"
         (keydown)="handleMenubarKeydown($event, 2)"
         (click)="$event.preventDefault()"
         tabindex="0"
       >
-        About
+        {{ menuItems[2].label }}
       </a>
     </li>
 
     <li role="none">
       <a
         role="menuitem"
-        href="#"
+        href="{{ menuItems[3].url }}"
         (keydown)="handleMenubarKeydown($event, 3)"
         (click)="$event.preventDefault()"
         tabindex="0"
       >
-        Contacts
+        {{ menuItems[3].label }}
       </a>
     </li>
   </ul>

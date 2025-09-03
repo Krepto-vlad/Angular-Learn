@@ -10,4 +10,15 @@ import { HeaderComponent } from './shared/header/header.component';
 })
 export class App {
   title = 'default';
+
+    handleSkipClick(event: Event) {
+        event.preventDefault();
+        const mainContent = document.querySelector<HTMLElement>('main, article');
+
+        if (mainContent) {
+            mainContent.setAttribute('tabindex', '-1');
+            mainContent.focus();
+        }
+    }
+
 }
