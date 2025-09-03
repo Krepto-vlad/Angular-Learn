@@ -21,7 +21,7 @@
         href="{{ menuItems[0].url }}"
         (keydown)="handleMenubarKeydown($event, 0)"
         (click)="$event.preventDefault()"
-        tabindex="0"
+        [attr.tabindex]="isMobileMenuOpen() ? 0 : -1"
       >
         {{ menuItems[0].label }}
       </a>
@@ -37,6 +37,7 @@
         (keydown.enter)="toggleSubmenu($event)"
         (keydown.space)="toggleSubmenu($event)"
         (keydown)="handleMenubarKeydown($event, 1)"
+        [attr.tabindex]="isMobileMenuOpen() ? 0 : -1"
       >
         {{ menuItems[1].label }}
         <span class="chevron" [class.open]="isSubmenuOpen()">▼</span>
@@ -54,6 +55,7 @@
             href="{{ menuItems[1].children![0].url }}"
             (click)="$event.preventDefault()"
             (keydown)="handleSubmenuKeydown($event, 0)"
+            [attr.tabindex]="isMobileMenuOpen() ? 0 : -1"
           >
             {{ menuItems[1].children![0].label }}
           </a>
@@ -65,6 +67,7 @@
             href="{{ menuItems[1].children![1].url }}"
             (click)="$event.preventDefault()"
             (keydown)="handleSubmenuKeydown($event, 1)"
+            [attr.tabindex]="isMobileMenuOpen() ? 0 : -1"
           >
             {{ menuItems[1].children![1].label }}
           </a>
@@ -76,6 +79,7 @@
             href="{{ menuItems[1].children![2].url }}"
             (click)="$event.preventDefault()"
             (keydown)="handleSubmenuKeydown($event, 2)"
+            [attr.tabindex]="isMobileMenuOpen() ? 0 : -1"
           >
             {{ menuItems[1].children![2].label }}
           </a>
@@ -87,6 +91,7 @@
             href="{{ menuItems[1].children![3].url }}"
             (click)="$event.preventDefault()"
             (keydown)="handleSubmenuKeydown($event, 3)"
+            [attr.tabindex]="isMobileMenuOpen() ? 0 : -1"
           >
             {{ menuItems[1].children![3].label }}
           </a>
@@ -100,7 +105,7 @@
         href="{{ menuItems[2].url }}"
         (keydown)="handleMenubarKeydown($event, 2)"
         (click)="$event.preventDefault()"
-        tabindex="0"
+        [attr.tabindex]="isMobileMenuOpen() ? 0 : -1"
       >
         {{ menuItems[2].label }}
       </a>
@@ -112,7 +117,7 @@
         href="{{ menuItems[3].url }}"
         (keydown)="handleMenubarKeydown($event, 3)"
         (click)="$event.preventDefault()"
-        tabindex="0"
+        [attr.tabindex]="isMobileMenuOpen() ? 0 : -1"
       >
         {{ menuItems[3].label }}
       </a>
