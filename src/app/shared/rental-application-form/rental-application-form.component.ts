@@ -1,11 +1,10 @@
 import { Component, EventEmitter, Output, inject } from "@angular/core";
 import { ReactiveFormsModule, FormBuilder, Validators } from "@angular/forms";
-import { CommonModule } from "@angular/common";
 import { Button } from "../button/button.component";
 
 @Component({
   selector: "app-rental-application-form",
-  imports: [ReactiveFormsModule, CommonModule, Button],
+  imports: [ReactiveFormsModule, Button],
   templateUrl: "./rental-application-form.component.html",
   styleUrl: "./rental-application-form.component.css",
 })

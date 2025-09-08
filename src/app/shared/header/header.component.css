@@ -1,7 +1,14 @@
-.header_wrapper {
+.header-wrapper {
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   margin-bottom: 20px;
   padding: 0.625rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.navigation-wrapper {
+  display: flex;
+  align-items: center;
 }
 
 a {
