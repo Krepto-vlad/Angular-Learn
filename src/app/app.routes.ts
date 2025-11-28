@@ -1,18 +1,20 @@
 import { Routes } from '@angular/router';
 
-import { HomeComponent } from './pages/home/home.component';
-import { Details } from './pages/details/details.component';
-import { NotFound } from './pages/not-found/not-found.component';
-
 export const routes: Routes = [
   {
     path: '',
-    component: HomeComponent,
+    loadComponent: () =>
+      import('./pages/home/home.component').then((m) => m.HomeComponent), 
     title: 'Real estate, Apartments, Mortgages & Home Values',
   },
   {
     path: 'details/:id',
-    component: Details,
+    loadComponent: () =>
+      import('./pages/details/details.component').then((m) => m.Details), 
   },
-  { path: '**', component: NotFound}
+  {
+    path: '**',
+    loadComponent: () =>
+      import('./pages/not-found/not-found.component').then((m) => m.NotFound), 
+  },
 ];
